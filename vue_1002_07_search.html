@@ -1,0 +1,44 @@
+<html lang="en">
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+
+<body>
+    <!-- 顯示區 -->
+    <div id="app">
+        <div>
+            <!-- vue 綁定 -->
+            <p v-if="text.includes('CSS')">{{search}}找到了</p>
+            <p v-else>{{search}}找不到</p>
+        </div>
+
+
+    </div>
+
+    <!-- Vue CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!--  Vue 寫法 -->
+    <script>
+
+        const app = Vue.createApp({
+            data() {
+                return {
+                    text: 'HTML, CSS, JS, VUE, REACT, C#',
+                    search: 'CSS'
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,87 @@
+<html lang="en">
+<!DOCTYPE html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <style>
+        :root {
+            --main-color: #B1F3F7;
+            
+            --main-yellow: #FEE832;
+            --light-yellow: #FFF9B9;
+            --light-orange: #FFCD05;
+
+            --product-green-light: #2BAD2F;
+            --product-green-mid: #1A871D;
+            --product-green-drck: #0C2C0D;
+
+            --product-purple-light: #DDA2F2;
+            --product-purple-mid: #E33DDC;
+            --product-purple-btn: #8A4EBA;
+            --product-purple-drck: #6B438B;
+
+            --product-pink-light: #FE3489;
+            --product-pink-mid: #D21670;
+            --product-pink-drck: #9C315E;
+
+            --product-pink-cover: #FF8BBC;
+        }
+
+        h1 {
+            color: var(--color1);
+        }
+
+        h2 {
+            color: var(--color2);
+        }
+
+        h3 {
+            color: var(--color3);
+        }
+
+        i {
+            font-size: 300px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 顯示區 -->
+    <div id="app">
+        <div>
+            <!-- vue 綁定 -->
+            <div v-if = "search=='HTML'">
+                <i class="fa-brands fa-html5" style="color: #FFD43B;"></i>
+            </div>
+        </div>
+
+
+    </div>
+
+    <!-- Vue CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+
+    <!--  Vue 寫法 -->
+    <script>
+
+        const app = Vue.createApp({
+            data() {
+                return {
+                    search: 'vue'.toUpperCase()
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+
+</body>
+
+</html>

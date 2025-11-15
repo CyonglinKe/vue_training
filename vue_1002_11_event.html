@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 顯示區 -->
+    <div id="app">
+        <h1>事件觸發</h1>
+        <hr>
+        <div>
+            <p>點擊的次數：{{count}}</p>
+            <button v-on:click="count++">+1</button>
+            <button v-on:click="count--">-1</button>
+        </div>
+<hr>
+        <div>
+            <input type="text" v-on:input="inputCount++" v-on:change="changeCount++">
+            <p>input 異動數量: {{inputCount}}</p>
+            <p>change 異動數量: {{changeCount}}</p>
+        </div>
+
+    </div>
+
+
+    <!-- vue's cdn -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // vue 寫法
+        const app = Vue.createApp({
+            data() {
+                return {
+                    count:0,
+                    inputCount:0,
+                    changeCount:0
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+
+</html>

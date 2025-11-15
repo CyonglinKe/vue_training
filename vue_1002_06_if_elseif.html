@@ -1,0 +1,50 @@
+<html lang="en">
+    <!DOCTYPE html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <!-- 顯示區 -->
+     <div id="app">
+         <div>
+             <!-- vue 綁定 -->
+             <p v-if="blood=='a'||blood=='A'">A型</p>
+             <p v-else-if="blood=='b'||blood=='B'">B型</p>
+             <p v-else-if="blood=='o'||blood=='O'">O型</p>
+             <p v-else-if="blood=='AB'||blood=='ab'||blood=='Ab'||blood=='aB'">AB型</p>
+         </div>
+         <div>
+             <!-- vue 綁定 -->
+             <p v-if="blood2=='A'">A型</p>
+             <p v-else-if="blood2=='B'">B型</p>
+             <p v-else-if="blood2=='O'">O型</p>
+             <p v-else-if="blood2=='AB'">AB型</p>
+         </div>
+        <p v-else>血型錯誤
+        </p>
+    </div>
+
+    <!-- Vue CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+     
+     <!--  Vue 寫法 -->
+     <script>
+        
+        const app = Vue.createApp({
+            data(){
+                return{
+                    blood:'ab',
+                    blood2:'b'.toUpperCase(),//轉大寫
+                }
+            }
+        })
+        app.mount('#app')
+     </script>
+
+</body>
+</html>

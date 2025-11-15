@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css"
+        integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        i {
+            font-size: 300px;
+        }
+    </style>
+</head>
+
+
+<body>
+    <!-- 顯示區 -->
+    <div id="app">
+        <h2>{{search}}</h2>
+        <!-- 變數字串尋找 -->
+        <div v-if="search=='HTML'">
+            <!-- <img src="./images/html5.svg" alt=""> -->
+            <i class="fa-brands fa-html5" style="color: #FFD43B;"></i>
+        </div>
+
+
+        <div v-else-if="search=='CSS'">
+            <!-- <img src="./images/css3.svg" alt=""> -->
+            <i class="fa-brands fa-css3-alt" style="color: #74C0FC;"></i>
+        </div>
+
+
+        <div v-else-if="search=='VUE'">
+            <!-- <img src="./images/vue3.svg" alt=""> -->
+            <i class="fa-brands fa-vuejs" style="color: #63E6BE;"></i>
+        </div>
+
+
+        <div v-else>
+            <h2>不存在</h2>
+        </div>
+    </div>
+
+
+    <!-- vue's cdn -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // vue 寫法
+        const app = Vue.createApp({
+            data() {
+                return {
+                    search: 'vue'.toUpperCase()
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+
+</html>
+
+

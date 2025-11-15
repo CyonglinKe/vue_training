@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+</head>
+
+<body>
+    <!-- 顯示區 -->
+    <div id="app">
+        <p>{{txt}}</p>
+        <button v-on:click="changeText">click</button>
+
+        <p v-on:click="getData">{{txt2}}</p>
+    </div>
+
+
+    <!-- vue's cdn -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // vue 寫法
+        const app = Vue.createApp({
+            data() {
+                return {
+                    txt:'',
+                    txt2:'我是段落'
+                }
+            },
+            methods:{
+                changeText(){
+                    this.txt='文字更新了'
+                },
+                getData(){
+                    this.txt='下課囉'
+                },
+                
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+
+</head>
+
+<body>
+    <!-- 顯示區 -->
+    <div id="app">
+        <h1>SWAP</h1>
+        <hr>
+        選文字顯示圖片
+        <ul>
+            <li style="cursor: pointer;" v-for="a in arr1" v-on:click="imgURL=a.url">{{a.title}}</li>
+        </ul>
+        <img v-bind:src="imgURL" alt="" style="width:200px;">
+    </div>
+
+
+    <!-- vue's cdn -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // vue 寫法
+        const app = Vue.createApp({
+            data() {
+                return {
+                    imgURL:'https://picsum.photos/id/4/300/200',
+                    arr1:[
+                        {
+                            title:"img01",
+                            url:'https://picsum.photos/id/4/300/200'
+                        },
+                        {
+                            title:"img02",
+                            url:'https://picsum.photos/id/1/300/200'
+                        },
+                        {
+                            title:"img03",
+                            url:'https://picsum.photos/id/2/300/200'
+                        },
+                    ]
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+
+</html>

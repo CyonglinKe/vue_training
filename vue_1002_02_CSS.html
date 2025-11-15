@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .myClass{
+            color:red
+        }
+    </style>
+</head>
+<body>
+    <!-- 顯示區 -->
+     <div id="app">
+        {{sayHi}}
+        <!-- v-bind:屬性名稱="綁定名稱" -->
+        <div v-bind:class="vueClass">Vue樣式寫法1</div>
+        <div v-bind:class="{myClass:true}">Vue樣式寫法2</div>
+        <!-- 一般寫法 -->
+         <div class="myClass">css樣式結果</div>
+     </div>
+
+    <!-- Vue CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+     <script>
+        // Vue 寫法
+        const app = Vue.createApp({
+            data(){
+                return{
+                    sayHi:'你好啊',
+                    vueClass:'myClass'
+                }
+            }
+        })
+        app.mount('#app')
+     </script>
+
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 顯示區 -->
+    <div id="app">
+        <p v-show="showP">{{sayHi}}</p>
+    </div>
+
+
+    <!-- vue's cdn -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // vue 寫法
+        const app = Vue.createApp({
+            data() {
+                return {
+                    sayHi:'Hello',
+                    showP:false
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+
+</html>
+
+

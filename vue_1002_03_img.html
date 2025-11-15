@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        .img{
+            width: 200px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 顯示區 -->
+     <div id="app">
+        <!-- <img src="./images/banner.jpg" alt=""> -->
+        
+        <!-- vue 綁定 -->
+        <img v-bind:src="url" alt="" v-bind:style="{width:'300px'}">
+        <img v-bind:src="url" alt="" v-bind:style="{width:size}">
+
+     </div>
+
+    <!-- Vue CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+     
+     <!--  Vue 寫法 -->
+     <script>
+        
+        const app = Vue.createApp({
+            data(){
+                return{
+                    // 建立圖片來源
+                    url:'https://picsum.photos/id/5/300/200',
+                    size:'300px'
+                }
+            }
+        })
+        app.mount('#app')
+     </script>
+
+</body>
+</html>

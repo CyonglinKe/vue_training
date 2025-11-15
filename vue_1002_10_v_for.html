@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <!-- 顯示區 -->
+    <div id="app">
+        <!-- 逐寫法 -->
+        <ul>
+            <li>{{arr1[0]}}</li>
+            <li>{{arr1[1]}}</li>
+            <li>{{arr1[2]}}</li>
+        </ul>
+        <hr>
+
+        <!-- v-for -->
+        <ul>
+            <li v-for="a in arr1">{{a}}</li>
+        </ul>
+        <hr>
+
+        <!-- v-for 圖片:無標題 -->
+        <div>
+            <img v-for="photo in arr2" v-bind:src="photo" alt="" style="width:100px">
+        </div>
+        <hr>
+
+        <!-- v-for 圖片:有標題 -->
+         <div>
+            <figure v-for="b in arr3" >
+                <img :src="b.url"  alt="" style="width:100px;">
+                <figcaption>
+                    {{b.title}} - <span style="color: red;">${{b.price}}</span>
+                </figcaption>
+            </figure>
+         </div>
+
+    </div>
+
+
+    <!-- vue's cdn -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // vue 寫法
+        const app = Vue.createApp({
+            data() {
+                return {
+                    arr1:['html','css','js'],
+                    arr2:[
+                        'https://picsum.photos/id/4/300/200',
+                        'https://picsum.photos/id/3/300/200',
+                        'https://picsum.photos/id/5/300/200',
+                    ],
+                    arr3:[
+                        {
+                            title:'photo1',
+                            url:'https://picsum.photos/id/1/300/200',
+                            price:800
+                        },
+                        {
+                            title:'photo1',
+                            url:'https://picsum.photos/id/2/300/200',
+                            price:800
+                        },
+                        {
+                            title:'photo1',
+                            url:'https://picsum.photos/id/3/300/200',
+                            price:800
+                        },
+                    ]
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+
+</html>

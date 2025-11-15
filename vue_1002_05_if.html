@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+
+    </style>
+</head>
+<body>
+    <!-- 顯示區 -->
+     <div id="app">
+
+        <!-- vue 綁定 -->
+        <p v-if="score>=60">及格</p>
+        <p v-else>不及格</p>
+    </div>
+
+    <!-- Vue CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+     
+     <!--  Vue 寫法 -->
+     <script>
+        
+        const app = Vue.createApp({
+            data(){
+                return{
+                    score:50
+                }
+            }
+        })
+        app.mount('#app')
+     </script>
+
+</body>
+</html>

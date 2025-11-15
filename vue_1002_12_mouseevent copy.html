@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #myDiv{
+            width: 300px;
+            height: 200px;
+            color: #fff;
+            border: 1px solid #000;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- 顯示區 -->
+    <div id="app">
+        <h1>滑鼠事件觸發</h1>
+        <hr>
+        <div id="myDiv"
+            v-on:mousemove="colorVal=Math.floor(Math.random()*360)"
+            v-bind:style = "{backgroundColor:'hsl('+colorVal+',50%,50%)'}">
+        </div>
+        <p>目前背景顏色 hsl({{colorVal}},50%,50%)</p>
+    </div>
+
+
+    <!-- vue's cdn -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <script>
+        // vue 寫法
+        const app = Vue.createApp({
+            data() {
+                return {
+                    colorVal:0
+                }
+            }
+        })
+        app.mount('#app')
+    </script>
+</body>
+
+
+</html>
